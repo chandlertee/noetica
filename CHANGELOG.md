@@ -14,9 +14,17 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   train → serve → chat → eval loop on one box (`noetica/train/README.md`).
 
 ### Changed
+- **Compose ports now bind to `127.0.0.1` by default** instead of every network
+  interface, matching the localhost-only defaults in `SECURITY.md`. If you reach
+  the stack from another machine, set `NOETICA_BIND=0.0.0.0` in `.env`.
 - `Dockerfile.train`: pinned the CUDA base to 12.4 (aligns with torch's bundled
   CUDA runtime + Unsloth) and added `cmake`/`curl` for Unsloth's GGUF build.
   Dependabot now ignores CUDA minor/major bumps for this image.
+
+### Fixed
+- Quickstart commands pull one model at a time; `ollama pull` rejects two.
+- `curl` examples for `/v1/llm/structured` send `Content-Type: application/json`;
+  without it the API returns 422.
 
 ## [1.0.0] — 2026-06-06
 

@@ -28,7 +28,8 @@ if [[ "$NOETICA_PROFILE" == "cpu" ]]; then
     echo "⚠ Ollama not reachable on localhost:11434." >&2
     echo "  The cpu profile uses host-side Ollama. Start it first:" >&2
     echo "      ollama serve &" >&2
-    echo "      ollama pull qwen2.5:7b-instruct nomic-embed-text" >&2
+    echo "      ollama pull qwen2.5:7b-instruct" >&2
+    echo "      ollama pull nomic-embed-text" >&2
   fi
 fi
 

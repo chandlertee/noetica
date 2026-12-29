@@ -65,7 +65,7 @@ No restart, no config change — both doors read the same Ollama registry:
 ollama list | grep noetica-qwen            # registered
 
 # API:
-curl localhost:8001/v1/llm/structured -d '{
+curl localhost:8001/v1/llm/structured -H 'Content-Type: application/json' -d '{
   "model": "noetica-qwen",
   "prompt": "Is my data sent to the cloud?",
   "response_schema": {"type":"object","properties":{"answer":{"type":"string"}},"required":["answer"]}

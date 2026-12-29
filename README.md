@@ -74,7 +74,8 @@ Everything in the loop runs locally. Training can borrow a GPU (or Colab), but
 git clone https://github.com/chandlertee/noetica && cd noetica
 
 # 1. Make sure Ollama has a model (laptop / macOS path):
-ollama pull qwen2.5:7b-instruct nomic-embed-text
+ollama pull qwen2.5:7b-instruct
+ollama pull nomic-embed-text
 
 # 2. Bring up chat + the API (auto-picks cpu/gpu profile for your host):
 ./bin/up

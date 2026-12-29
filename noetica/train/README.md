@@ -66,7 +66,7 @@ runs `ollama create my-model`. After that, `my-model` is selectable in Open WebU
 and usable in the API:
 
 ```sh
-curl localhost:8001/v1/llm/structured \
+curl localhost:8001/v1/llm/structured -H 'Content-Type: application/json' \
   -d '{"model":"my-model","prompt":"...","response_schema":{"type":"object"}}'
 python -m noetica.eval.run --model my-model        # score it
 ```
@@ -112,7 +112,8 @@ sudo apt update && sudo apt install -y git python3 python3-venv curl
 curl -fsSL https://ollama.com/install.sh | sh
 # Bind to 0.0.0.0 so the chat/API containers can reach it via host.docker.internal:
 OLLAMA_HOST=0.0.0.0 ollama serve &
-ollama pull qwen2.5:7b-instruct nomic-embed-text
+ollama pull qwen2.5:7b-instruct
+ollama pull nomic-embed-text
 
 git clone https://github.com/chandlertee/noetica && cd noetica
 ```
@@ -146,7 +147,7 @@ ollama list | grep noetica-qwen
 ```sh
 NOETICA_PROFILE=cpu ./bin/up        # chat :3000, API :8001 → your native Ollama
 
-curl localhost:8001/v1/llm/structured \
+curl localhost:8001/v1/llm/structured -H 'Content-Type: application/json' \
   -d '{"model":"noetica-qwen","prompt":"Is my data sent to the cloud?","response_schema":{"type":"object","properties":{"answer":{"type":"string"}},"required":["answer"]}}'
 
 python3 -m noetica.eval.run --model noetica-qwen --model qwen2.5:7b-instruct
