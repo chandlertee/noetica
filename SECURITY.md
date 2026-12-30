@@ -25,6 +25,11 @@ Noetica is designed to run **locally**. Defaults assume a single-user machine on
 `localhost`, not a hostile network. Nothing leaves your hardware: chat, the API,
 training, and the models all run locally.
 
+The compose stack publishes its ports on `127.0.0.1` only. To reach it from other
+machines, set `NOETICA_BIND=0.0.0.0` (or one interface's address) in `.env`, but do
+that last, after the checklist. It applies to every published port, including
+Ollama's on the `gpu`/`full` profiles.
+
 The defaults are *convenient*, not *hardened*. Before exposing any part of the
 stack beyond `localhost`, work through the checklist below.
 

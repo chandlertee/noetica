@@ -159,7 +159,8 @@ def main(argv: list[str] | None = None) -> int:
     print(
         f"✓ created Ollama model '{args.name}'. It now shows up in chat (Open WebUI) "
         f"and the API. Try it:\n"
-        f'    curl localhost:8001/v1/llm/structured -d \'{{"model":"{args.name}", ...}}\'\n'
+        "    curl localhost:8001/v1/llm/structured -H 'Content-Type: application/json' \\\n"
+        f'      -d \'{{"model":"{args.name}", ...}}\'\n'
         f"    python -m noetica.eval.run --model {args.name}"
     )
     return 0
